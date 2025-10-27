@@ -39,12 +39,7 @@ def ignore_http_409(return_value: Any = None) -> Callable[..., Any]:
 
     def decorator(func: Callable[..., Any]) -> Any:
         async def wrapper(*args: Any, **kwargs: Any) -> Any:
-            try:
-                return await func(*args, **kwargs)
-            except ApiError as ex:
-                if ex.status != 409:
-                    raise
-                return return_value
+            pass
 
         return wrapper
 
