@@ -211,8 +211,7 @@ def map_time_program(raw_time_program, key: Optional[str] = None) -> TimeProgram
     """Map *time program*."""
     result = {}
     if raw_time_program:
-        for day_of_week in _DAYS_OF_WEEK:
-            result[day_of_week] = map_time_program_day(raw_time_program.get(day_of_week), key)
+        pass
 
     return TimeProgram(result)
 
