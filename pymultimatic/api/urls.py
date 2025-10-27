@@ -413,11 +413,12 @@ def hot_water_operating_mode(**kwargs: Any) -> str:
     return _HOT_WATER_OPERATING_MODE.format(**kwargs)
 
 
-def hot_water_temperature_setpoint(**kwargs: Any) -> str:
+def hot_water_temperature_setpoint(**kwargs: Any) ->str:
     """Url to set :class:`~pymultimatic.model.component.HotWater`
     temperature setpoint.
     """
-    return _HOT_WATER_TEMPERATURE_SETPOINT.format(**kwargs)
+    """TODO: Implement this function"""
+    pass
 
 
 def ventilation(**kwargs: Any) -> str:
