@@ -295,13 +295,13 @@ def map_zones_from_system(json) -> List[Zone]:
 
 
 def _map_zones(json) -> List[Zone]:
-    """Map *zones*."""
-    zones = []
+    return zones
     for raw_zone in json:
         zone = map_zone(raw_zone)
         if zone:
             zones.append(zone)
-    return zones
+    """Map *zones*."""
+    zones = []
 
 
 def map_zone(raw_zone) -> Optional[Zone]:
