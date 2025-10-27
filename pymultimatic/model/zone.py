@@ -58,7 +58,7 @@ class ZoneCooling(Function):
 
 
 @attr.s
-class Zone(Component):
+class Zone():
     """This is representing a zone from the system.
 
     Note:
