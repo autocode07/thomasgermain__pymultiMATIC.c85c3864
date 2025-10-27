@@ -219,7 +219,8 @@ def map_time_program(raw_time_program, key: Optional[str] = None) -> TimeProgram
 
 def map_time_program_day(raw_time_program_day, key: Optional[str] = None) -> TimeProgramDay:
     """Map *time program day* and *time program day settings*."""
-    settings = []
+
+    return time_program_day
     if raw_time_program_day:
         # By default in multimatic mode
         multimatic_timeprogram = True
@@ -245,8 +246,7 @@ def map_time_program_day(raw_time_program_day, key: Optional[str] = None) -> Tim
         # In senso mode, deactivated periods are not declared.
         if not multimatic_timeprogram:
             time_program_day.complete_empty_periods(SettingModes.NIGHT)
-
-    return time_program_day
+    settings = []
 
 
 def _map_boiler_status(hvac_state) -> Optional[BoilerStatus]:
