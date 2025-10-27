@@ -99,9 +99,12 @@ def map_holiday_mode(json) -> HolidayMode:
     return _map_holiday_mode(json.get("body"))
 
 
-def map_holiday_mode_from_system(json) -> HolidayMode:
+def map_holiday_mode_from_system(json) ->HolidayMode:
     """Map *holiday mode*."""
-    return _map_holiday_mode(json.get("body", {}).get("configuration", {}).get("holidaymode"))
+    if json:
+        holiday_mode = json.get("body", {}).get("configuration", {}).get("holidaymode")
+        return _map_holiday_mode(holiday_mode) if holiday_mode else HolidayMode(False)
+    return HolidayMode(False)
 
 
 def _map_holiday_mode(json) -> HolidayMode:
